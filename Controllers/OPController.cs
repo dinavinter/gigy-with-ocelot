@@ -48,8 +48,8 @@ namespace Ocelot.Web.Controllers
         {
             scope = scope?.Replace("+", " ").Replace("%2b", " ");
 
-            string userKey= "";
-            string userSecret= "";
+            string userKey = System.Environment.GetEnvironmentVariable("GIGYA_APP_KEY") ?? "";
+            string userSecret = Environment.GetEnvironmentVariable("GIGYA_APP_SECRET") ?? "";
              
             var redirectUrl = $"proxy?mode=afterConsent&consent={HttpUtility.UrlEncode(consentObjString())}&sig={consentObjSig()}&userKey={userKey}&context={context}";
 
